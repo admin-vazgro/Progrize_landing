@@ -33,20 +33,24 @@ export default function Navbar() {
         setLoading(true);
         setMessage("");
 
-        const res = await fetch("/api/send-curiosity", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ fullName, email }),
-        });
+        try {
+            const res = await fetch("/api/send-curiosity", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ fullName, email }),
+            });
 
-        setLoading(false);
-
-        if (res.ok) {
-            setMessage("🎉 Your curiosity is now submitted!");
-            setFullName("");
-            setEmail("");
-        } else {
-            setMessage("❌ Something went wrong. Try again.");
+            if (res.ok) {
+                setMessage("🎉 Your curiosity is now submitted!");
+                setFullName("");
+                setEmail("");
+            } else {
+                setMessage("❌ Something went wrong. Try again.");
+            }
+        } catch (error) {
+            setMessage("Network error, please try again.");
+        } finally {
+            setLoading(false);
         }
     }
 
